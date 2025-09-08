@@ -1,0 +1,1358 @@
+openapi: 3.0.3 # https://spec.openapis.org/oas/v3.1.1
+info:
+  title: com.pg.dexlaunchpad:dexlaunchpad-router
+  version: 0.0.1+20250711
+paths:
+  /location/v1/country:
+    get:
+      tags: [ "Location API" ]
+      summary: Get Countries
+      parameters:
+        - in: query
+          name: name
+          schema:
+            type: array
+            items:
+              type: string
+            minItems: 0
+            maxItems: 10
+            nullable: false
+        - in: query
+          name: active
+          schema:
+            type: array
+            items:
+              type: boolean
+            minItems: 0
+            maxItems: 10
+            nullable: false
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/_Collection'
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Country'
+      security:
+        - bearerAuth: [ ]
+    post:
+      tags: [ "Location API" ]
+      summary: Create Country
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Country'
+        required: true
+      responses:
+        201:
+          description: Created
+          headers:
+            Location:
+              description: ID of created Country
+              schema:
+                type: integer
+              required: true
+      security:
+        - bearerAuth: [ ]
+  /location/v1/country/{id}:
+    get:
+      tags: [ "Location API" ]
+      summary: Get Country by ID
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Country'
+      security:
+        - bearerAuth: [ ]
+    put:
+      tags: [ "Location API" ]
+      summary: Update Country by ID
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Country'
+        required: true
+      responses:
+        204:
+          description: No Content
+      security:
+        - bearerAuth: [ ]
+  /location/v1/site:
+    get:
+      tags: [ "Location API" ]
+      summary: Get Sites
+      parameters:
+        - in: query
+          name: country_id
+          schema:
+            type: array
+            items:
+              type: integer
+            minItems: 0
+            maxItems: 10
+            nullable: false
+        - in: query
+          name: country_name
+          schema:
+            type: array
+            items:
+              type: string
+            minItems: 0
+            maxItems: 10
+            nullable: false
+        - in: query
+          name: country_active
+          schema:
+            type: array
+            items:
+              type: boolean
+            minItems: 0
+            maxItems: 10
+            nullable: false
+        - in: query
+          name: name
+          schema:
+            type: array
+            items:
+              type: string
+            minItems: 0
+            maxItems: 10
+            nullable: false
+        - in: query
+          name: active
+          schema:
+            type: array
+            items:
+              type: boolean
+            minItems: 0
+            maxItems: 10
+            nullable: false
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/_Collection'
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Site'
+      security:
+        - bearerAuth: [ ]
+    post:
+      tags: [ "Location API" ]
+      summary: Create Site
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Site'
+        required: true
+      responses:
+        201:
+          description: Created
+          headers:
+            Location:
+              description: ID of created Site
+              schema:
+                type: integer
+              required: true
+      security:
+        - bearerAuth: [ ]
+  /location/v1/site/{id}:
+    get:
+      tags: [ "Location API" ]
+      summary: Get Site by ID
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Site'
+      security:
+        - bearerAuth: [ ]
+    put:
+      tags: [ "Location API" ]
+      summary: Update Site for Country by ID
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Site'
+        required: true
+      responses:
+        204:
+          description: No Content
+      security:
+        - bearerAuth: [ ]
+  /organization/v1/orgmaster-data/{resource_value}:
+    get:
+      tags: [ "Organization API" ]
+      summary: Get Organization Master Data
+      parameters:
+        - in: path
+          name: resource_value
+          required: true
+          schema:
+            type: string
+          example:
+            - band
+            - org-unit
+            - job-parent
+            - job
+        - in: query
+          name: name
+          schema:
+            type: string
+            minimum: 3
+            nullable: false
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/_Collection'
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/OrgMasterData'
+      security:
+        - bearerAuth: []
+  /search/v1/execute:
+    post:
+      tags: [ "Search API" ]
+      summary: Execute search
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchExecuteRequest'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchExecuteResponse'
+      security:
+        - bearerAuth: [ ]
+  /task/v1/task:
+    get:
+      tags: [ "Task API" ]
+      summary: Get Tasks
+      parameters:
+        - name: owner
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+            minItems: 1
+            maxItems: 10
+            nullable: false
+          required: true
+        - in: query
+          name: system
+          schema:
+            type: array
+            items:
+              type: string
+            minItems: 0
+            maxItems: 10
+            nullable: false
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/_Collection'
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Task'
+      security:
+        - bearerAuth: [ ]
+    post:
+      tags: [ "Task API" ]
+      summary: Create Task
+      requestBody:
+        content:
+          application/json:
+            schema:
+              allOf:
+              - $ref: '#/components/schemas/Task'
+              - type: object
+                properties:
+                  owner:
+                    description: User managing the account in shortname format
+                    pattern: '^[a-zA-Z0-9._-]+$'
+                    example: "sample.pguser"
+                  title:
+                    enum:
+                    - "Reset your expiring password"
+                    - "Password reset complete"
+                    example: "Reset your expiring password"
+                  url:
+                    enum:
+                    - "https://mypassword.pg.com"
+                    example: "https://mypassword.pg.com"
+                  status:
+                    enum:
+                    - pending
+                    - completed
+                    example: "pending"
+                  system:
+                    enum:
+                    - my_password
+                    example: "my_password"
+                  custom_attrs:
+                    properties:
+                      owned_account:
+                        type: string
+                        description: Account (in shortname format) whose password is expiring
+                        pattern: '^[a-zA-Z0-9._-]+$'
+                        example: "nonpersonal.pguser"
+                      account_type:
+                        description: employee, non-employee, or External Business Partners
+                        type: string
+                        enum:
+                        - employee
+                        - non-employee
+                        - ebp
+                        example: "non-employee"
+                required:
+                  - custom_attrs
+                  - owned_account
+                  - account_type
+            example:
+              owner: "sample.pguser"
+              title: "Reset expiring password"
+              due_date: "2023-04-14T10:03:58.211097Z"
+              url: "https://mypassword.pg.com"
+              status: "pending"
+              system: "my_password"
+              custom_attrs:
+                owned_account: "nonpersonal.pguser"
+                account_type: "non-employee"
+        required: true
+      responses:
+        201:
+          description: Task created successfully
+          headers:
+            Location:
+              description: ID of created Task
+              schema:
+                type: integer
+              required: true
+        400:
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    example: 400
+                  message:
+                    type: string
+                    example: "Field required."
+                  details:
+                    type: array
+                    items:
+                      type: string
+                    example: ["'owner' is required.", "'due_date' must be date-time."]
+        401:
+          description: Unauthorized, invalid token
+        500:
+          description: Server error
+      security:
+        - bearerAuth: [ ]
+  /user/v1/user-data/me:
+    get:
+      tags: [ "User API" ]
+      summary: Get User Data for me
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserData'
+      security:
+        - bearerAuth: [ ]
+  /user/v1/user-data/me/preferences:
+    put:
+      tags: [ "User API" ]
+      summary: Update preferences of User Data for me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserDataPreferences'
+        required: true
+      responses:
+        204:
+          description: No Content
+      security:
+        - bearerAuth: [ ]
+  /user/v1/user-data/{work_email}:
+    get:
+      tags: [ "User API" ]
+      summary: Get User Data by work email
+      parameters:
+        - in: path
+          name: work_email
+          schema:
+            type: string
+          required: true
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserData'
+      security:
+        - bearerAuth: [ ]
+  /user/v1/user-data/{work_email}/preferences:
+    put:
+      tags: [ "User API" ]
+      summary: Update preferences of User Data by work email
+      parameters:
+        - in: path
+          name: work_email
+          schema:
+            type: string
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserDataPreferences'
+        required: true
+      responses:
+        204:
+          description: No Content
+      security:
+        - bearerAuth: [ ]
+  /user/v1/user-content:
+    post:
+      tags: [ "User API" ]
+      summary: Create a new User Content Label (Mark as Favorite)        
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - label
+              properties:
+                user_content_label_id:
+                  type: integer
+                  nullable: true
+                  description: Optional ID of the existing user content folder
+                content_cms_id:
+                  type: integer
+                  nullable: false
+                  description: Mandatory ID of the content in CMS (URL ID from CMS)
+                article_id:
+                  type: integer
+                  nullable: true
+                  description: Optional article ID associated with the label
+                collection_id:
+                  type: string
+                  nullable: true
+                  description: Optional collection ID associated with the label
+                active:
+                  type: boolean
+                  default: true
+                  nullable: true
+                  description: Indicates if the user content label is active
+      responses:
+        '201':
+          description: User Content created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  upn:
+                    type: string
+                    format: email
+                  article_id:
+                    type: integer
+                    nullable: true
+                  collection_id:
+                    type: string
+                    nullable: true
+                  user_content_label_id:
+                    type: integer
+                  content_cms_id:
+                    type: integer
+                  active:
+                    type: boolean
+                  created_at:
+                    type: string
+                    format: date-time
+                  updated_at:
+                    type: string
+                    format: date-time
+              example:
+                id: 15
+                upn: "majgaonkar.m@pg.com"
+                article_id: null
+                collection_id: null
+                user_content_label_id: 11
+                content_cms_id: 879554
+                active: true
+                created_at: "2025-08-12T17:16:02.715108+05:30"
+                updated_at: "2025-08-12T17:16:02.715108+05:30"
+  /user/v1/user-tutorial:
+    get:
+      tags: [ "Tutorials" ]
+      summary: Get user tutorial details
+      description: Retrieve the tutorial details for the user.
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  contents:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 2
+                        upn:
+                          type: string
+                          example: majgaonkar.m@pg.com
+                        tutorial_id:
+                          type: string
+                          enum: ["default"]
+                          example: default
+                        status:
+                          type: string
+                          enum: ["not_started", "in_progress", "completed", "skipped"]
+                          example: not_started
+                        _class:
+                          type: string
+                          example: com.pg.dexlaunchpad.domain.UserTutorials
+                  pagination:
+                    type: object
+                    properties:
+                      page:
+                        type: integer
+                        example: 1
+                      page_size:
+                        type: integer
+                        example: 10
+                      total_pages:
+                        type: integer
+                        example: 1
+                      total_items:
+                        type: integer
+                        example: 1
+              example:
+                contents:
+                  - id: 2
+                    upn: majgaonkar.m@pg.com
+                    tutorial_id: default
+                    status: not_started
+                    _class: com.pg.dexlaunchpad.domain.UserTutorials
+                pagination:
+                  page: 1
+                  page_size: 10
+                  total_pages: 1
+                  total_items: 1
+    post:
+      tags: [ "Tutorials" ]
+      summary: Update user tutorial status
+      description: Update the status of a specific tutorial for the user.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tutorial_id:
+                  type: string
+                  enum: [default]
+                  example: default
+                status:
+                  type: string
+                  enum: [not_started, in_progress, completed, skipped]
+                  example: in progress
+              required:
+                - tutorial_id
+                - status
+      responses:
+        '201':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  contents:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        upn:
+                          type: string
+                        tutorial_id:
+                          type: string
+                          description: Tutorial identifier
+                          enum: [default]
+                        status:
+                          type: string
+                          description: Tutorial status
+                          enum: [not_started, in_progress, completed]
+                        _class:
+                          type: string
+                  pagination:
+                    type: object
+                    properties:
+                      page:
+                        type: integer
+                      page_size:
+                        type: integer
+                      total_pages:
+                        type: integer
+                      total_items:
+                        type: integer
+              example:
+                contents:
+                  - id: 2
+                    upn: majgaonkar.m@pg.com
+                    tutorial_id: default
+                    status: not_started
+                    _class: com.pg.dexlaunchpad.domain.UserTutorials
+                pagination:
+                  page: 1
+                  page_size: 10
+                  total_pages: 1
+                  total_items: 1
+
+  /user/v1/oldpg-feedback:
+    post:
+      tags: [ "User API" ]
+      security:
+        - bearerAuth: []
+      summary: Submit user feedback
+      description: >
+        Allows a user to submit feedback. Once submitted, the feedback popup
+        will not be shown again for that user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FeedbackRequest"
+      responses:
+        "201":
+          description: Feedback submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeedbackResponse"
+              examples:
+                sample:
+                  summary: Sample feedback submission response
+                  value:
+                    upn: "majgaonkar.m@pg.com"
+                    created_at: "2025-08-21T18:22:19.786889+05:30"
+                    updated_at: "2025-08-21T18:22:19.786889+05:30"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        
+
+
+  /user/v1/user-content/me:
+    get:
+      tags: [ "User API" ]  
+      summary: Get User Resources Data for me
+      parameters:
+        - in: query
+          name: collection_id
+          schema:
+            type: string
+          required: false
+        - in: query
+          name: user_content_label_id
+          schema:
+            type: integer
+          required: false
+        - in: query
+          name: article_id
+          schema:
+            type: integer
+          required: false
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1  
+        - in: query
+          name: page_size
+          schema:
+            type: integer
+            default: 10
+      responses:
+        '200':
+          description: User Content list fetched successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  contents:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        article_id:
+                          type: integer
+                          nullable: true
+                        collection_id:
+                          type: string
+                          nullable: true
+                        user_content_label:
+                          type: object
+                          nullable: true
+                          properties:
+                            id:
+                              type: integer
+                            label:
+                              type: string
+                        content_cms_id:
+                          type: integer
+                        _class:
+                          type: string
+                  pagination:
+                    type: object
+                    properties:
+                      page:
+                        type: integer
+                      page_size:
+                        type: integer
+                      total_pages:
+                        type: integer
+                      total_items:
+                        type: integer
+              example:
+                contents:
+                  - id: 10
+                    article_id: 9
+                    collection_id: "campaign"
+                    user_content_label: null
+                    content_cms_id: 89
+                    _class: "com.pg.dexlaunchpad.domain.UserContent"
+                  - id: 12
+                    article_id: null
+                    collection_id: null
+                    user_content_label:
+                      id: 11
+                      label: "P&G useful links"
+                    content_cms_id: 8879
+                    _class: "com.pg.dexlaunchpad.domain.UserContent"
+                  - id: 13
+                    article_id: null
+                    collection_id: null
+                    user_content_label:
+                      id: 11
+                      label: "P&G useful links"
+                    content_cms_id: 887
+                    _class: "com.pg.dexlaunchpad.domain.UserContent"
+                  - id: 14
+                    article_id: null
+                    collection_id: null
+                    user_content_label:
+                      id: 11
+                      label: "P&G useful links"
+                    content_cms_id: 879554
+                    _class: "com.pg.dexlaunchpad.domain.UserContent"
+                  - id: 15
+                    article_id: null
+                    collection_id: null
+                    user_content_label:
+                      id: 11
+                      label: "P&G useful links"
+                    content_cms_id: 879554
+                    _class: "com.pg.dexlaunchpad.domain.UserContent"
+                pagination:
+                  page: 1
+                  page_size: 10
+                  total_pages: 1
+                  total_items: 5
+      security:
+        - bearerAuth: []
+
+
+  /health/live: # https://download.eclipse.org/microprofile/microprofile-health-4.0/microprofile-health-spec-4.0.html
+    get:
+      tags: [ "Health API" ]
+      summary: Get Health Report for liveness
+      responses:
+        200:
+          description: Application status is UP
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthReport'
+        500:
+          description: Application status is undetermined
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - $ref: '#/components/schemas/HealthReport' # not guaranteed
+                  - $ref: '#/components/schemas/_Any'
+        503:
+          description: Application status is DOWN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthReport'
+  /health/ready: # https://download.eclipse.org/microprofile/microprofile-health-4.0/microprofile-health-spec-4.0.html
+    get:
+      tags: [ "Health API" ]
+      summary: Get Health Report for readiness
+      responses:
+        200:
+          description: Application status is UP
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthReport'
+        500:
+          description: Application status is undetermined.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - $ref: '#/components/schemas/HealthReport' # not guaranteed
+                  - $ref: '#/components/schemas/_Any'
+        503:
+          description: Application status is DOWN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthReport'
+  /health/started: # https://download.eclipse.org/microprofile/microprofile-health-4.0/microprofile-health-spec-4.0.html
+    get:
+      tags: [ "Health API" ]
+      summary: Get Health Report for startup
+      responses:
+        200:
+          description: Application status is UP
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthReport'
+        500:
+          description: Application status is undetermined
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - $ref: '#/components/schemas/HealthReport' # not guaranteed
+                  - $ref: '#/components/schemas/_Any'
+        503:
+          description: Application status is DOWN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthReport'
+  /health: # https://download.eclipse.org/microprofile/microprofile-health-4.0/microprofile-health-spec-4.0.html
+    get:
+      tags: [ "Health API" ]
+      summary: Get Health Report for liveness, readiness and startup
+      responses:
+        200:
+          description: Application status is UP
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthReport'
+        500:
+          description: Application status is undetermined
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - $ref: '#/components/schemas/HealthReport' # not guaranteed
+                  - $ref: '#/components/schemas/_Any'
+        503:
+          description: Application status is DOWN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthReport'
+  /management/make-location-data-drift-report:
+    post:
+      tags: [ "Management API" ]
+      responses:
+        200:
+          description: OK
+      security:
+        - bearerAuth: [ ]
+  /management/refresh-bearer-token-validator:
+    post:
+      tags: [ "Management API" ]
+      responses:
+        200:
+          description: OK
+      security:
+        - bearerAuth: [ ]
+  /management/sync-user-master-data:
+    post:
+      tags: [ "Management API" ]
+      responses:
+        200:
+          description: OK
+      security:
+        - bearerAuth: [ ]
+  /management/upgrade-database:
+    post:
+      tags: [ "Management API" ]
+      responses:
+        200:
+          description: OK
+      security:
+        - bearerAuth: [ ]
+  /management/populate-org-master-data:
+    post:
+      tags: [ "Management API" ]
+      responses:
+        200:
+          description: OK
+      security:
+        - bearerAuth: [ ]
+  
+components:
+  schemas:
+    _Any:
+      description: |
+        Can be anything: string, number, array, object, etc., including 'null'.
+    _Collection:
+      type: object
+      properties:
+        count:
+          description: Total count number of entities. Filter is considered, if any.
+          type: integer
+          format: int64
+          minimum: 0
+          exclusiveMinimum: false
+          nullable: true
+          example: 10
+        items:
+          description: Collection of entities.
+          type: object
+          items:
+            $ref: '#/components/schemas/_Any'
+          nullable: false
+      required:
+        - items
+    _Empty:
+      type: object
+    Country:
+      type: object
+      properties:
+        id:
+          description: ID of Country
+          type: integer
+          nullable: false
+          readOnly: true
+          example: 232
+        name:
+          description: Official name of Country
+          type: string
+          nullable: false
+          example: Ukraine
+        active:
+          description: Indicates whether Country is active
+          type: boolean
+          nullable: false
+          example: true
+        region_id:
+          description: ID of the corresponding Region 
+          type: integer
+          nullable: true
+          example: 1
+      required:
+        - id
+        - name
+        - active
+    OrgMasterData:
+      type: object
+      properties:
+        id:
+          type: integer
+        wday_id:
+          type: string
+        value:
+          type: string
+        active:
+          type: boolean
+      required: [id, wday_id, value, active]
+    Site:
+      type: object
+      properties:
+        id:
+          description: ID of Site
+          type: integer
+          nullable: false
+          readOnly: true
+          example: 288
+        country_id:
+          description: ID of the corresponding Country
+          type: integer
+          nullable: false
+          example: 232
+        country_name:
+          description: Official name of the corresponding Country
+          type: string
+          nullable: false
+          readOnly: true
+          example: Ukraine
+        country_active:
+          description: Indicates whether the corresponding Country is active
+          type: boolean
+          nullable: false
+          readOnly: true
+          example: true
+        name:
+          description: Name of the physical or organizational Site
+          type: string
+          nullable: false
+          example: POKROV PLANT
+        active:
+          description: Indicates whether Site is active
+          type: boolean
+          nullable: false
+          example: true
+      required:
+        - id
+        - country_id
+        - country_name
+        - name
+        - active
+    SearchKeyword:
+      type: object
+      properties:
+        keyword:
+          description: Suggested keyword.
+          type: string
+          nullable: false
+          readOnly: true
+          example: "cognitive experiments"
+        system:
+          description: External system this SearchKeyword sourced from.
+          type: string
+          nullable: false
+          readOnly: true
+          example: "find"
+      required:
+        - keyword
+        - system
+    SearchReference:
+      type: object
+      properties:
+        title:
+          description: Title of resource.
+          type: string
+          nullable: false
+          readOnly: true
+          example: "40 Science Experiments - Experiments You can Do at Home"
+        url:
+          description: URL of corresponding resource.
+          type: string
+          format: uri
+          nullable: false
+          readOnly: true
+          example: "https://www.youtube.com/watch?v=_ZizKQqHNgI"
+        location:
+          description: Location of corresponding resource.
+          type: string
+          enum: [ "pginternal", "internet" ]
+          nullable: true
+          readOnly: true
+          example: "internet"
+        system:
+          description: External system this SearchReference sourced from.
+          type: string
+          nullable: false
+          readOnly: true
+          example: "find"
+      required:
+        - title
+        - url
+        - system
+    Task:
+      type: object
+      properties:
+        owner:
+          description: Owner of Task.
+          type: string
+          nullable: false
+          example: "smith.j@pg.com"
+        title:
+          description: Title of Task.
+          type: string
+          nullable: false
+          example: "Review probation period: John Doe"
+        description:
+          description: Description of Task.
+          type: string
+          nullable: true
+          readOnly: true
+          example: "Review probation period for John Doe (Band BTA) until 2023-04-14. [Second Notice]"
+        due_date:
+          description: Due Date of Task.
+          type: string
+          format: date-time
+          nullable: true
+          example: "2023-04-14T10:03:58.211097Z"
+        url:
+          description: URL of corresponding task in external system.
+          type: string
+          format: uri
+          nullable: false
+          example: "https://wd0-impl.workday.com/pg0/d/inst/9876$123456/rel-task/1234$987.htmld"
+        status:
+          description: Status of Task.
+          type: string
+          nullable: false
+          example: "pending"
+        system:
+          description: External system this Task sourced from.
+          type: string
+          nullable: false
+          example: "my_learning"
+        custom_attrs:
+          type: object
+          additionalProperties: true
+          nullable: true
+          example:
+            amount_value: 1723.7
+            amount_currency: "USD"
+            critical: true
+      required:
+        - owner
+        - title
+        - url
+        - status
+        - system
+    SearchExecuteRequest:
+      type: object
+      properties:
+        query_string:
+          type: string
+          nullable: false
+          example: "new AI models"
+        query_params:
+          type: object
+          additionalProperties: true
+          nullable: true
+          example:
+            adapters:
+              find:
+                enabled: false
+              search_engine:
+                enabled: true
+                engines:
+                  - google
+                  - bing
+      required:
+        - query_string
+    SearchExecuteResponse:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/_Collection'
+        - type: object
+          properties:
+            items:
+              type: array
+              items:
+                oneOf:
+                  - $ref: '#/components/schemas/SearchKeyword'
+                  - $ref: '#/components/schemas/SearchReference'
+    UserData:
+      type: object
+      properties:
+        work_email:
+          type: string
+          nullable: false
+          example: patricia.johnson@company.com
+        site_id:
+          type: integer
+          nullable: true
+          example: 240
+        business_unit:
+          type: string
+          nullable: true
+          example: Europe BU1
+        preferences:
+          $ref: '#/components/schemas/UserDataPreferences'
+          nullable: true
+      required:
+        - class
+        - work_email
+    UserDataPreferences:
+      type: object
+      properties:
+        site_id:
+          type: integer
+          nullable: true
+          example: 241
+        favourite_links:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserDataPreferencesFavouriteLink'
+          nullable: true
+    UserDataPreferencesFavouriteLink:
+      type: object
+      properties:
+        url:
+          type: string
+          format: uri
+          nullable: false
+          example: "https://google.com"
+      required:
+        - url
+    HealthReport:
+      type: object
+      properties:
+        status:
+          description: Status of HealthReport.
+          $ref: '#/components/schemas/HealthStatus'
+          nullable: false
+        checks:
+          description: List of HealthCheck items.
+          type: array
+          items:
+            $ref: '#/components/schemas/HealthCheck'
+          nullable: false
+      required:
+        - status
+        - checks
+    HealthCheck:
+      type: object
+      properties:
+        name:
+          description: Name of HealthCheck.
+          type: string
+          nullable: false
+          example: "app"
+        status:
+          description: Status of HealthCheck.
+          $ref: '#/components/schemas/HealthStatus'
+          nullable: false
+        data:
+          description: Extra information (data) of HealthCheck.
+          type: object
+          patternProperties:
+            '[a-zA-Z_]*':
+              anyOf:
+                - type: string
+                - type: boolean
+                - type: number
+          additionalProperties: false
+          nullable: false
+          example:
+            title: "com.pg.dexlaunchpad:dexlaunchpad-router"
+            version: "0.0.1"
+            debug_mode: true
+            auth_bypass: false
+      required:
+        - name
+        - status
+    HealthStatus:
+      type: string
+      enum: [ "UP", "DOWN" ]
+      example: "UP"
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
